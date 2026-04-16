@@ -1,0 +1,15 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs
+/src/LM.Api/obj
+/src/LM.Core/obj
+/src/LM.Infrastructure/obj
+/src/LM.Services/obj
+/src/LM.Web/obj
+/src/LM.Core/bin/Debug/net8.0
+/src/LM.Infrastructure/bin/Debug/net8.0
+/src/LM.Api/bin/Debug/net8.0
+/src/LM.Services/bin/Debug/net8.0
+/src/LM.Web/bin/Debug/net8.0

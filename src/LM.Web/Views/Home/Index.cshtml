@@ -1,0 +1,60 @@
+@{
+    Layout = "_Layout";
+}
+
+<div class="container-fluid mt-3">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Active Licenses</h5>
+                    <p class="card-text" id="activeCount">--</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-danger mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Expired Licenses</h5>
+                    <p class="card-text" id="expiredCount">--</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Pending Licenses</h5>
+                    <p class="card-text" id="pendingCount">--</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-secondary mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Rejected Licenses</h5>
+                    <p class="card-text" id="rejectedCount">--</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-8">
+            <canvas id="lineChart"></canvas>
+        </div>
+        <div class="col-md-4">
+            <canvas id="pieChart"></canvas>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // sample data
+        const lineCtx = document.getElementById('lineChart');
+        new Chart(lineCtx, {type:'line', data:{labels:['Jan','Feb','Mar','Apr','May'], datasets:[{label:'Licenses',data:[10,20,15,25,30],borderColor:'#007bff',fill:false}]}});
+        const pieCtx = document.getElementById('pieChart');
+        new Chart(pieCtx, {type:'pie', data:{labels:['Active','Expired','Pending','Rejected'], datasets:[{data:[50,10,20,20],backgroundColor:['#007bff','#dc3545','#ffc107','#6c757d']}]}});
+    </script>
+}
