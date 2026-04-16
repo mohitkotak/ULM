@@ -1,29 +1,15 @@
-using LM.Infrastructure.Data;
-using LM.Infrastructure.Repositories;
-using LM.Services;
-using LM.Services.Interfaces;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
-using LM.Core.Entities;
-using AutoMapper;
-using LM.Services.Mapping;
+using Microsoft.Extensions.DependencyInjection;
+using System;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Note: in production retrieve connection via AWS Secrets Manager
-var conn = builder.Configuration.GetConnectionString("DefaultConnection") ?? "Server=(localdb)\\mssqllocaldb;Database=LM;Trusted_Connection=True;";
-
-builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(conn));
-
-builder.Services.AddIdentity<ApplicationUser, IdentityRole>(opt => {
-    opt.Password.RequireNonAlphanumeric = false;
-}).AddEntityFrameworkStores<ApplicationDbContext>().AddDefaultTokenProviders();
-
-builder.Services.AddAutoMapper(typeof(AutoMapperProfile));
-
-builder.Services.AddScoped<ILicenseRepository, LicenseRepository>();
-builder.Services.AddScoped<ILogRepository, LogRepository>();
-builder.Services.AddScoped<ILicenseService, LicenseService>();
+// LM.Web will call the API for data; no direct DB connection here.
+// Configure HttpClient to call LM.Api. Set ApiBaseUrl in appsettings.* or leave default.
+builder.Services.AddHttpClient("Api", client =>
+{
+    var baseUrl = builder.Configuration["ApiBaseUrl"] ?? "https://localhost:55626/";
+    client.BaseAddress = new Uri(baseUrl);
+});
 
 builder.Services.AddControllersWithViews();
 
@@ -37,8 +23,9 @@ if (!app.Environment.IsDevelopment())
 
 app.UseStaticFiles();
 app.UseRouting();
-app.UseAuthentication();
-app.UseAuthorization();
+// Authentication/Authorization disabled for now
+// app.UseAuthentication();
+// app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
